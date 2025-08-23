@@ -1,7 +1,13 @@
 <template>
   <div class="pokemon-grid-wrapper" v-if="!isLoading">
     <div class="nav">
-      <input class="search" type="text" placeholder="Search..." v-model.trim="searchText" />
+      <input
+        ref="inputRef"
+        class="search"
+        type="text"
+        placeholder="Search..."
+        v-model.trim="searchText"
+      />
     </div>
     <div class="pokemon-grid">
       <VirtualGrid
@@ -31,7 +37,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, type Ref, type ComponentPublicInstance } from 'vue'
+import {
+  ref,
+  onMounted,
+  onBeforeUnmount,
+  type Ref,
+  type ComponentPublicInstance,
+  nextTick,
+  onUpdated,
+} from 'vue'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { usePokemonStore } from '@/stores/pokemon'
@@ -53,6 +67,7 @@ onMounted(async () => {
   await fetchPokemonList()
 })
 
+const inputRef = ref<HTMLInputElement | null>(null)
 const gridItems = ref<number>(4)
 const virtGridRef: Ref<ComponentPublicInstance | null> = ref(null)
 
@@ -66,10 +81,21 @@ function calcGridItems() {
 }
 
 let throttleResizeHandler: (...args: unknown[]) => void
+
 onMounted(() => {
+  nextTick(() => {
+    inputRef.value?.focus()
+  })
+
   calcGridItems()
   throttleResizeHandler = throttle(calcGridItems)
   window.addEventListener('resize', throttleResizeHandler)
+})
+
+onUpdated(() => {
+  nextTick(() => {
+    inputRef.value?.focus()
+  })
 })
 
 onBeforeUnmount(() => {

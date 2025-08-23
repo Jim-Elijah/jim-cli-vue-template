@@ -25,12 +25,15 @@
             <tr>
               <td>Abilities</td>
               <td>
-                <span
-                  :class="['text-bg', themeColor]"
-                  v-for="{ ability } in pokemonDetail.abilities"
-                  :key="ability.name"
-                  >{{ ability.name.toUpperCase() }}</span
-                >
+                <div class="type-container">
+                  <div
+                    :class="['text-bg', themeColor]"
+                    v-for="{ ability } in pokemonDetail.abilities"
+                    :key="ability.name"
+                  >
+                    {{ ability.name.toUpperCase() }}
+                  </div>
+                </div>
               </td>
             </tr>
             <tr>
@@ -43,11 +46,7 @@
                     :key="type.name"
                   >
                     <span>{{ upperFirst(type.name) }}</span>
-                    <img
-                      class="type-img"
-                      :src="`/src/assets/pokemon/type-icons/${type.name}.png`"
-                      :alt="type.name"
-                    />
+                    <img class="type-img" :src="getAssetURL(type.name)" :alt="type.name" />
                   </div>
                 </div>
               </td>
@@ -122,11 +121,7 @@
               v-for="{ type } in evolution.types"
               :key="type.name"
             >
-              <img
-                class="type-img"
-                :src="`/src/assets/pokemon/type-icons/${type.name}.png`"
-                :alt="type.name"
-              />
+              <img class="type-img" :src="getAssetURL(type.name)" :alt="type.name" />
             </div>
           </div>
         </div>
@@ -141,7 +136,7 @@ import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { usePokemonStore } from '@/stores/pokemon'
-import { formatStatName, getPokemonImage, upperFirst } from '@/util/pokemon'
+import { formatStatName, getPokemonImage, upperFirst, getAssetURL } from '@/util/pokemon'
 import PokemonStat from '@/components/PokemonStat.vue'
 import Loading from '@/components/PokemonLoading.vue'
 
@@ -257,6 +252,7 @@ table:hover {
 .type-container {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 td .type-box {
@@ -297,6 +293,7 @@ table tr td:first-child {
   border-radius: 4px;
   padding: 4px 6px;
   margin-right: 6px;
+  margin-bottom: 6px;
   color: #fff;
 }
 

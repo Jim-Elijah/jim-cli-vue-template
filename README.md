@@ -1,6 +1,31 @@
 # jim-cli-vue-template
 
-This template should help get you started developing with Vue 3 in Vite.
+This template can help you develop Vue 3 and TypeScript projects using Vite. In fact, it's created with Vite, but with some custom tools, including prettier, eslint, husky, lint-staged, to make sure all code are formatted and linted. What's more, commitlint is used to produce [conventional commit format](https://www.conventionalcommits.org/en/v1.0.0/), and changelog can be generated automatically.
+
+Besides, a simple pokemon demo inspired by [pokedex](https://pokedex.hybridshivam.com/pokemon) is provided. All pokemon data are fetched from [pokeapi](https://pokeapi.co).
+
+## Advertisement
+
+You may want to use [jim-cli](https://github.com/Jim-Elijah/jim-cli) to manage templates and create projects.
+
+```sh
+# pnpm
+pnpm install jim-cli -g
+
+# npm
+npm install jim-cli -g
+
+# yarn
+yarn global add jim-cli
+```
+
+## Pokemon Screenshots
+
+<img src="./list.png" alt="list"/>
+
+<img src="./grid.png" alt="grid" />
+
+<img src="./detail.png" alt="detail" />
 
 ## Recommended IDE Setup
 
@@ -36,4 +61,10 @@ pnpm run build
 
 ```sh
 pnpm run lint
+```
+
+### Generate changelog
+
+```sh
+pnpm run changelog
 ```

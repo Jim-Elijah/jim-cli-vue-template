@@ -62,3 +62,7 @@ export function throttle(fn: (...args: unknown[]) => unknown, delay: number = 50
     }
   }
 }
+
+export const getAssetURL = (name: string) => {
+  return new URL(`../assets/pokemon/type-icons/${name}.png`, import.meta.url).href
+}

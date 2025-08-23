@@ -111,7 +111,6 @@ async function getEvolutions(evolutionChainUrl: string) {
             }
           }
         })
-        console.log('level-up:', tmp)
         Object.assign(evolutionTrigger, tmp)
         break
       case 'held-item':
@@ -134,7 +133,6 @@ async function getEvolutions(evolutionChainUrl: string) {
     }
 
     const { id, types } = await getPokemonByIdOrName(species.name)
-    console.log('getEvolutions', id, evolutionTrigger)
     evolutions.push({ ...species, trigger: evolutionTrigger, id, types })
     current = evolves_to[0]
   }
