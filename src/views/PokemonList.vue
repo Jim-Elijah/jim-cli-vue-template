@@ -1,8 +1,8 @@
 <template>
-  <div class="pokemon-list-wrapper" v-if="!isLoading">
+  <div v-if="!isLoading" class="pokemon-list-wrapper">
     <div class="pokemon-list">
-      <VirtualGrid :dataSource="pokemonList" :containerHeight="420" :itemHeight="50">
-        <template v-slot="{ item, index, itemHeight }">
+      <VirtualGrid :data-source="pokemonList" :container-height="420" :item-height="50">
+        <template #default="{ item, index, itemHeight }">
           <div
             :class="['list-item', colorList[index % colorList.length]]"
             :style="{ height: itemHeight + 'px' }"
@@ -17,16 +17,16 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue'
-import { storeToRefs } from 'pinia'
-import { usePokemonStore } from '@/stores/pokemon'
-import VirtualGrid from '@/components/VirtualGrid.vue'
-import Loading from '@/components/PokemonLoading.vue'
+import { onMounted } from 'vue';
+import { storeToRefs } from 'pinia';
+import { usePokemonStore } from '@/stores/pokemon';
+import VirtualGrid from '@/components/VirtualGrid.vue';
+import Loading from '@/components/PokemonLoading.vue';
 
-const store = usePokemonStore()
+const store = usePokemonStore();
 
-const { pokemonList, isLoading } = storeToRefs(store)
-const { fetchPokemonList } = store
+const { pokemonList, isLoading } = storeToRefs(store);
+const { fetchPokemonList } = store;
 
 const colorList = [
   'black',
@@ -39,11 +39,11 @@ const colorList = [
   'red',
   'white',
   'yellow',
-]
+];
 
 onMounted(async () => {
-  await fetchPokemonList()
-})
+  await fetchPokemonList();
+});
 </script>
 
 <style scoped>

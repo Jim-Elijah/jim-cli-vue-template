@@ -1,7 +1,7 @@
-import { defineStore } from 'pinia'
-import { getPokemonDetails, getPokemonList } from '@/services/pokemon'
-import type { PokemonDetail, APIPokemonItem } from '@/types/pokemon'
-import { getIdFromUrl } from '@/util/pokemon'
+import { defineStore } from 'pinia';
+import { getPokemonDetails, getPokemonList } from '@/services/pokemon';
+import type { PokemonDetail, APIPokemonItem } from '@/types/pokemon';
+import { getIdFromUrl } from '@/util/pokemon';
 
 export const usePokemonStore = defineStore('pokemon', {
   persist: true,
@@ -19,22 +19,22 @@ export const usePokemonStore = defineStore('pokemon', {
   getters: {
     // map name to id
     mapNameToId(state) {
-      const map = {} as Record<string, number>
+      const map = {} as Record<string, number>;
       state.pokemonList.forEach(({ name, url }) => {
-        map[name] = getIdFromUrl(url) as number
-      })
-      return map
+        map[name] = getIdFromUrl(url) as number;
+      });
+      return map;
     },
     searchedPokemonList(state): Array<APIPokemonItem & { id: number }> {
-      const text = state.searchText.trim()
+      const text = state.searchText.trim();
       if (!text) {
         return state.pokemonList.map((pokemon) => ({
           ...pokemon,
           id: this.mapNameToId[pokemon.name] || 0,
-        }))
+        }));
       }
       if (!(Array.isArray(state.pokemonList) && state.pokemonList.length)) {
-        return []
+        return [];
       }
       return state.pokemonList
         .filter(
@@ -45,34 +45,34 @@ export const usePokemonStore = defineStore('pokemon', {
         .map((pokemon) => ({
           ...pokemon,
           id: this.mapNameToId[pokemon.name] || 0,
-        }))
+        }));
     },
   },
   actions: {
     async fetchPokemonList() {
-      this.isLoading = true
+      this.isLoading = true;
       try {
-        const { count, results } = await getPokemonList()
-        this.count = count
-        this.pokemonList = results
+        const { count, results } = await getPokemonList();
+        this.count = count;
+        this.pokemonList = results;
       } catch (error) {
-        console.error(error)
-        this.count = 0
-        this.pokemonList = []
+        console.error(error);
+        this.count = 0;
+        this.pokemonList = [];
       } finally {
-        this.isLoading = false
+        this.isLoading = false;
       }
     },
     async fetchPokemonDetail(id: number) {
-      this.isLoading = true
+      this.isLoading = true;
       try {
-        this.pokemonDetail = await getPokemonDetails(id)
+        this.pokemonDetail = await getPokemonDetails(id);
       } catch (error) {
-        console.error(error)
-        this.pokemonDetail = null
+        console.error(error);
+        this.pokemonDetail = null;
       } finally {
-        this.isLoading = false
+        this.isLoading = false;
       }
     },
   },
-})
+});

@@ -1,23 +1,23 @@
 <template>
-  <div class="pokemon-grid-wrapper" v-if="!isLoading">
+  <div v-if="!isLoading" class="pokemon-grid-wrapper">
     <div class="nav">
       <input
         ref="inputRef"
+        v-model.trim="searchText"
         class="search"
         type="text"
         placeholder="Search..."
-        v-model.trim="searchText"
       />
     </div>
     <div class="pokemon-grid">
       <VirtualGrid
         ref="virtGridRef"
-        :dataSource="searchedPokemonList"
-        :containerHeight="340"
-        :gridItems="gridItems"
-        :itemHeight="200"
+        :data-source="searchedPokemonList"
+        :container-height="340"
+        :grid-items="gridItems"
+        :item-height="200"
       >
-        <template v-slot="{ item, itemHeight }">
+        <template #default="{ item, itemHeight }">
           <div
             class="pokemon-item"
             :style="{ height: itemHeight + 'px' }"
@@ -45,64 +45,64 @@ import {
   type ComponentPublicInstance,
   nextTick,
   onUpdated,
-} from 'vue'
-import { useRouter } from 'vue-router'
-import { storeToRefs } from 'pinia'
-import { usePokemonStore } from '@/stores/pokemon'
-import VirtualGrid from '@/components/VirtualGrid.vue'
-import Loading from '@/components/PokemonLoading.vue'
-import { getPokemonImage, throttle } from '@/util/pokemon'
+} from 'vue';
+import { useRouter } from 'vue-router';
+import { storeToRefs } from 'pinia';
+import { usePokemonStore } from '@/stores/pokemon';
+import VirtualGrid from '@/components/VirtualGrid.vue';
+import Loading from '@/components/PokemonLoading.vue';
+import { getPokemonImage, throttle } from '@/util/pokemon';
 
-const router = useRouter()
-const store = usePokemonStore()
+const router = useRouter();
+const store = usePokemonStore();
 
-const { searchText, isLoading } = storeToRefs(store)
-const { fetchPokemonList } = store
+const { searchText, isLoading } = storeToRefs(store);
+const { fetchPokemonList } = store;
 
 // Notice: though searchedPokemonList is getter, but if don't use storeToRefs,
 // it won't be reactive when searchText changes
-const { searchedPokemonList } = storeToRefs(store)
+const { searchedPokemonList } = storeToRefs(store);
 
 onMounted(async () => {
-  await fetchPokemonList()
-})
+  await fetchPokemonList();
+});
 
-const inputRef = ref<HTMLInputElement | null>(null)
-const gridItems = ref<number>(4)
-const virtGridRef: Ref<ComponentPublicInstance | null> = ref(null)
+const inputRef = ref<HTMLInputElement | null>(null);
+const gridItems = ref<number>(4);
+const virtGridRef: Ref<ComponentPublicInstance | null> = ref(null);
 
 function calcGridItems() {
   if (!virtGridRef.value) {
-    return 1
+    return 1;
   }
-  const gridItemWidth = 150
-  const clientWidth = virtGridRef.value.$el.clientWidth
-  gridItems.value = Math.floor(clientWidth / gridItemWidth)
+  const gridItemWidth = 150;
+  const clientWidth = virtGridRef.value.$el.clientWidth;
+  gridItems.value = Math.floor(clientWidth / gridItemWidth);
 }
 
-let throttleResizeHandler: (...args: unknown[]) => void
+let throttleResizeHandler: (...args: unknown[]) => void;
 
 onMounted(() => {
   nextTick(() => {
-    inputRef.value?.focus()
-  })
+    inputRef.value?.focus();
+  });
 
-  calcGridItems()
-  throttleResizeHandler = throttle(calcGridItems)
-  window.addEventListener('resize', throttleResizeHandler)
-})
+  calcGridItems();
+  throttleResizeHandler = throttle(calcGridItems);
+  window.addEventListener('resize', throttleResizeHandler);
+});
 
 onUpdated(() => {
   nextTick(() => {
-    inputRef.value?.focus()
-  })
-})
+    inputRef.value?.focus();
+  });
+});
 
 onBeforeUnmount(() => {
   if (typeof throttleResizeHandler === 'function') {
-    window.removeEventListener('resize', throttleResizeHandler)
+    window.removeEventListener('resize', throttleResizeHandler);
   }
-})
+});
 </script>
 
 <style scoped>

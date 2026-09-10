@@ -1,5 +1,5 @@
 <template>
-  <div class="detail-container" v-if="!isLoading && pokemonDetail">
+  <div v-if="!isLoading && pokemonDetail" class="detail-container">
     <div :class="['nav', themeColor]">
       <div class="arrow-container" @click="router.push('/pokemon')">
         <img class="arrow-left" src="/src/assets/pokemon/right-arrow.png" alt="arrow" />
@@ -27,9 +27,9 @@
               <td>
                 <div class="type-container">
                   <div
-                    :class="['text-bg', themeColor]"
                     v-for="{ ability } in pokemonDetail.abilities"
                     :key="ability.name"
+                    :class="['text-bg', themeColor]"
                   >
                     {{ ability.name.toUpperCase() }}
                   </div>
@@ -41,9 +41,9 @@
               <td>
                 <div class="type-container">
                   <div
-                    :class="['text-bg type-box', type.name]"
                     v-for="{ type } in pokemonDetail.types"
                     :key="type.name"
+                    :class="['text-bg type-box', type.name]"
                   >
                     <span>{{ upperFirst(type.name) }}</span>
                     <img class="type-img" :src="getAssetURL(type.name)" :alt="type.name" />
@@ -55,9 +55,9 @@
               <td>Forms</td>
               <td>
                 <span
-                  :class="['text-bg', themeColor]"
                   v-for="item in pokemonDetail.forms"
                   :key="item.name"
+                  :class="['text-bg', themeColor]"
                   >{{ item.name.toUpperCase() }}</span
                 >
               </td>
@@ -79,7 +79,7 @@
             <tr v-for="{ base_stat, stat } in pokemonDetail.stats" :key="stat.name">
               <td>{{ formatStatName(stat.name, stat.name === 'hp') }}</td>
               <td>
-                <PokemonStat :current="base_stat" :themeColor="themeColor"></PokemonStat>
+                <PokemonStat :current="base_stat" :theme-color="themeColor"></PokemonStat>
               </td>
             </tr>
             <tr>
@@ -95,11 +95,11 @@
     </h3>
     <div class="evolutions">
       <template v-for="(evolution, index) in pokemonDetail.evolutions" :key="evolution.name">
-        <div class="evolution-arrow" v-if="index">
-          <div class="trigger" v-if="evolution.trigger.name">
+        <div v-if="index" class="evolution-arrow">
+          <div v-if="evolution.trigger.name" class="trigger">
             {{ upperFirst(evolution.trigger.name) }} {{ evolution.trigger.value }}
           </div>
-          <div class="trigger" v-else>?</div>
+          <div v-else class="trigger">?</div>
           <img class="arrow" src="/src/assets/pokemon/right-arrow.png" alt="arrow" />
         </div>
         <div
@@ -117,9 +117,9 @@
           <div :class="['name text-bg', themeColor]">{{ evolution.name.toUpperCase() }}</div>
           <div class="type-container">
             <div
-              :class="['type-box', type.name]"
               v-for="{ type } in evolution.types"
               :key="type.name"
+              :class="['type-box', type.name]"
             >
               <img class="type-img" :src="getAssetURL(type.name)" :alt="type.name" />
             </div>
@@ -132,45 +132,45 @@
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { storeToRefs } from 'pinia'
-import { usePokemonStore } from '@/stores/pokemon'
-import { formatStatName, getPokemonImage, upperFirst, getAssetURL } from '@/util/pokemon'
-import PokemonStat from '@/components/PokemonStat.vue'
-import Loading from '@/components/PokemonLoading.vue'
+import { computed, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { storeToRefs } from 'pinia';
+import { usePokemonStore } from '@/stores/pokemon';
+import { formatStatName, getPokemonImage, upperFirst, getAssetURL } from '@/util/pokemon';
+import PokemonStat from '@/components/PokemonStat.vue';
+import Loading from '@/components/PokemonLoading.vue';
 
-const router = useRouter()
+const router = useRouter();
 
-const route = useRoute()
-const store = usePokemonStore()
+const route = useRoute();
+const store = usePokemonStore();
 
-const { pokemonDetail, isLoading } = storeToRefs(store)
-const { fetchPokemonDetail } = store
+const { pokemonDetail, isLoading } = storeToRefs(store);
+const { fetchPokemonDetail } = store;
 
 const handleEvolutionClick = (id: number) => {
-  if (id === pokemonDetail.value?.id) return
-  router.push(`/pokemon/${id}`)
-}
+  if (id === pokemonDetail.value?.id) return;
+  router.push(`/pokemon/${id}`);
+};
 
 const themeColor = computed(() => {
-  const speciesColor = pokemonDetail.value?.speciesColor
-  return speciesColor || ''
-})
+  const speciesColor = pokemonDetail.value?.speciesColor;
+  return speciesColor || '';
+});
 
 watch(
   () => route.params.id,
   async (id) => {
-    await fetchPokemonDetail(Number(id))
+    await fetchPokemonDetail(Number(id));
     if (!pokemonDetail.value) {
-      alert('Pokemon not found')
-      router.push('/pokemon')
+      alert('Pokemon not found');
+      router.push('/pokemon');
     }
   },
   {
     immediate: true,
   },
-)
+);
 </script>
 
 <style scoped>

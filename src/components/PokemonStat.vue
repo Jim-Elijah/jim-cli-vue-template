@@ -8,12 +8,12 @@
 
 <script setup lang="ts">
 interface PokemonStatProps {
-  total?: number
-  current: number
-  themeColor: string
+  total?: number;
+  current: number;
+  themeColor: string;
 }
 
-const { current, themeColor, total = 100 } = defineProps<PokemonStatProps>()
+const { current, themeColor, total = 100 } = defineProps<PokemonStatProps>();
 </script>
 
 <style scoped>

@@ -1,7 +1,7 @@
 <template>
   <div
-    class="container"
     ref="containerRef"
+    class="container"
     :style="{
       height: typeof containerHeight === 'string' ? containerHeight : containerHeight + 'px',
     }"
@@ -18,7 +18,7 @@
             <slot
               :item="item"
               :index="(startRow + rowIndex) * gridItems + colIndex"
-              :itemHeight="itemHeight"
+              :item-height="itemHeight"
             ></slot>
           </template>
         </div>
@@ -28,13 +28,13 @@
 </template>
 
 <script setup lang="ts" generic="T">
-import { ref, computed } from 'vue'
+import { ref, computed } from 'vue';
 
 interface VirtGridProps {
-  itemHeight: number
-  containerHeight: number | string
-  dataSource: T[]
-  gridItems?: number
+  itemHeight?: number;
+  containerHeight?: number | string;
+  dataSource?: T[];
+  gridItems?: number;
 }
 
 const {
@@ -42,46 +42,46 @@ const {
   containerHeight = 400,
   gridItems = 1,
   dataSource = [],
-} = defineProps<VirtGridProps>()
+} = defineProps<VirtGridProps>();
 
 defineSlots<{
-  default(props: { item: T; index: number; itemHeight: number }): unknown
-}>()
+  default(props: { item: T; index: number; itemHeight: number }): unknown;
+}>();
 
-const containerRef = ref<HTMLElement | null>(null)
+const containerRef = ref<HTMLElement | null>(null);
 
-const totalRows = computed(() => Math.ceil(dataSource.length / gridItems))
+const totalRows = computed(() => Math.ceil(dataSource.length / gridItems));
 
 const visibleRowCount = computed(() => {
-  const clientHeight = containerRef.value?.clientHeight ?? 0
-  return Math.ceil(clientHeight / itemHeight)
-})
+  const clientHeight = containerRef.value?.clientHeight ?? 0;
+  return Math.ceil(clientHeight / itemHeight);
+});
 
-const startRow = ref(0)
-const endRow = computed(() => Math.min(startRow.value + visibleRowCount.value, totalRows.value))
+const startRow = ref(0);
+const endRow = computed(() => Math.min(startRow.value + visibleRowCount.value, totalRows.value));
 
 const visibleGrid = computed(() => {
-  const grid: T[][] = []
+  const grid: T[][] = [];
   for (let row = startRow.value; row < endRow.value; row++) {
-    const rowItems = []
+    const rowItems = [];
     for (let col = 0; col < gridItems; col++) {
-      const idx = row * gridItems + col
+      const idx = row * gridItems + col;
       if (idx < dataSource.length) {
-        rowItems.push(dataSource[idx])
+        rowItems.push(dataSource[idx]);
       }
     }
-    grid.push(rowItems)
+    grid.push(rowItems);
   }
-  return grid
-})
+  return grid;
+});
 
-const phantomHeight = computed(() => itemHeight * totalRows.value)
+const phantomHeight = computed(() => itemHeight * totalRows.value);
 
-const startOffset = computed(() => startRow.value * itemHeight)
+const startOffset = computed(() => startRow.value * itemHeight);
 
 function scrollHandler() {
-  const scrollTop = containerRef.value?.scrollTop ?? 0
-  startRow.value = Math.floor(scrollTop / itemHeight)
+  const scrollTop = containerRef.value?.scrollTop ?? 0;
+  startRow.value = Math.floor(scrollTop / itemHeight);
 }
 </script>
 

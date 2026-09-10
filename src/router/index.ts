@@ -1,5 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '@/views/HomeView.vue'
+import { createRouter, createWebHistory } from 'vue-router';
+import HomeView from '@/views/HomeView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -24,6 +24,6 @@ const router = createRouter({
     { path: '/pokemon/:id', component: () => import('@/views/PokemonDetail.vue') }, // 详情页
     { path: '/list', component: () => import('@/views/PokemonList.vue') }, // 列表页
   ],
-})
+});
 
-export default router
+export default router;
